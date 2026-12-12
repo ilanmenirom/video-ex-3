@@ -96,7 +96,9 @@ def sample_particles(previous_state: np.ndarray, cdf: np.ndarray) -> np.ndarray:
         s_next: np.ndarray. Sampled particles. shape: (6, N)
     """
     r = np.random.uniform(0, 1, cdf.shape)  # random uniform
-    j = np.searchsorted(cdf, r)  # smallest index
+    cdf_fixed = cdf.copy()
+    cdf_fixed[-1] = 1.0  # fix final cumulative probability
+    j = np.searchsorted(cdf_fixed, r)  # smallest index above r
     S_next = previous_state[:, j]
     return S_next
 
