@@ -137,18 +137,18 @@ def show_particles(image: np.ndarray, state: np.ndarray, W: np.ndarray, frame_in
     plt.title(ID + " - Frame number = " + str(frame_index))
 
     # Avg particle box
-    (x_avg, y_avg, w_avg, h_avg) = (0, 0, 0, 0)
-    """ DELETE THE LINE ABOVE AND:
-        INSERT YOUR CODE HERE."""
+    x_center, y_center, w_half, h_half, _, _ = state
+    x, y = x_center - w_half, y_center - h_half
+    w, h = w_half * 2, h_half * 2  # note: small w = width, big W = weight (input)
+    x_avg, y_avg, w_avg, h_avg = x.mean(), y.mean(), w.mean(), h.mean()
 
 
     rect = patches.Rectangle((x_avg, y_avg), w_avg, h_avg, linewidth=1, edgecolor='g', facecolor='none')
     ax.add_patch(rect)
 
     # calculate Max particle box
-    (x_max, y_max, w_max, h_max) = (0, 0, 0, 0)
-    """ DELETE THE LINE ABOVE AND:
-        INSERT YOUR CODE HERE."""
+    max_idx = np.argmax(W)
+    x_max, y_max, w_max, h_max = x[max_idx], y[max_idx], w[max_idx], h[max_idx]
 
     rect = patches.Rectangle((x_max, y_max), w_max, h_max, linewidth=1, edgecolor='r', facecolor='none')
     ax.add_patch(rect)
