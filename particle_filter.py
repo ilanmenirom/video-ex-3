@@ -7,8 +7,8 @@ import matplotlib.patches as patches
 
 
 # change IDs to your IDs.
-ID1 = "123456789"
-ID2 = "987654321"
+ID1 = "206784514"
+ID2 = "204326250"
 
 ID = "HW3_{0}_{1}".format(ID1, ID2)
 BASE_DIR = os.path.dirname(os.path.abspath(__file__))
@@ -44,9 +44,12 @@ def predict_particles(s_prior: np.ndarray) -> np.ndarray:
         state_drifted: np.ndarray. The prior state after drift (applying the motion model) and adding the noise.
     """
     s_prior = s_prior.astype(float)
-    state_drifted = s_prior
-    """ DELETE THE LINE ABOVE AND:
-    INSERT YOUR CODE HERE."""
+    state_drifted = s_prior.copy()
+    x_v, y_v = state_drifted[4], state_drifted[5]  # given the form definition on assignment Part A
+    state_drifted[0] += x_v
+    state_drifted[1] += y_v
+    noise_sigma = 0.1  # arbitrary noise
+    state_drifted += np.random.normal(0, noise_sigma, size=state_drifted.shape)
     return state_drifted
 
 
@@ -92,9 +95,9 @@ def sample_particles(previous_state: np.ndarray, cdf: np.ndarray) -> np.ndarray:
     Return:
         s_next: np.ndarray. Sampled particles. shape: (6, N)
     """
-    S_next = np.zeros(previous_state.shape)
-    """ DELETE THE LINE ABOVE AND:
-        INSERT YOUR CODE HERE."""
+    r = np.random.uniform(0, 1, cdf.shape)  # random uniform
+    j = np.searchsorted(cdf, r)  # smallest index
+    S_next = previous_state[:, j]
     return S_next
 
 
